@@ -1,0 +1,14 @@
+<div class="auth-container">
+  <h2>Iniciar sesión</h2>
+  <form (submit)="submit($event)">
+    <label>Username</label>
+    <input name="username" [(ngModel)]="username" type="" required />
+
+    <label>Contraseña</label>
+    <input name="password" [(ngModel)]="password" type="password" required />
+
+    <button type="submit">Entrar</button>
+  </form>
+  <p class="msg">{{ message }}</p>
+  <p>¿No tienes cuenta? <a routerLink="/register">Regístrate</a></p>
+</div>

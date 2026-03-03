@@ -1,0 +1,39 @@
+<div class="w-full h-full flex items-center justify-center">
+  <div class="w-full max-w-7xl px-4">
+
+    <!-- Header -->
+    <div class="mb-8">
+      <h1 class="text-4xl font-bold text-white mb-2">Eventos</h1>
+      <p class="text-slate-400">Lista de eventos disponibles</p>
+    </div>
+
+    <!-- Error Message -->
+    <div *ngIf="error && !loading" class="bg-yellow-900/30 border border-yellow-600 text-yellow-200 px-4 py-3 rounded mb-6">
+      {{ error }}
+    </div>
+
+    <!-- Events Grid -->
+    <div *ngIf="!loading && events.length > 0" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <div *ngFor="let evento of events" class="bg-slate-700/50 hover:bg-slate-700 border border-slate-600 rounded-lg p-6 transition transform hover:scale-105">
+
+        <!-- Event ID -->
+        <div class="mb-2">
+          <span class="text-xs bg-blue-600 text-white px-2 py-1 rounded">ID: {{ evento.id }}</span>
+        </div>
+
+        <!-- Event Title -->
+        <h3 class="text-xl font-bold text-white mb-3">{{ evento.nombreEvento }}</h3>
+
+        <!-- Event Date -->
+        <div class="mb-2" *ngIf="evento.fecha">
+          <p class="text-sm text-slate-400">
+            <span class="font-semibold">Fecha:</span> {{ evento.fecha }}
+          </p>
+        </div>
+
+    <!-- Empty State -->
+    <div *ngIf="!loading && events.length === 0" class="text-center py-12">
+      <p class="text-slate-400 text-lg">No hay eventos disponibles</p>
+    </div>
+  </div>
+</div>

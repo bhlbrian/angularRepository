@@ -1,0 +1,329 @@
+/* Estilos modernos para formulario de registro */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+.auth-container {
+  max-width: 450px;
+  margin: 2rem auto;
+  padding: 2.5rem 2.2rem;
+  background: white;
+  border-radius: 28px;
+  box-shadow:
+    0 15px 50px -12px rgba(0, 0, 0, 0.15),
+    0 0 0 1px rgba(0, 0, 0, 0.02);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s ease;
+}
+
+.auth-container:hover {
+  box-shadow:
+    0 25px 60px -15px rgba(0, 0, 0, 0.2),
+    0 0 0 1px rgba(0, 0, 0, 0.03);
+}
+
+.auth-container h2 {
+  margin: 0 0 1.8rem 0;
+  font-size: 2rem;
+  font-weight: 700;
+  background: linear-gradient(135deg, #0f172a, #334155);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  letter-spacing: -0.025em;
+  text-align: center;
+  position: relative;
+}
+
+.auth-container h2::after {
+  content: '';
+  position: absolute;
+  bottom: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 60px;
+  height: 4px;
+  background: linear-gradient(135deg, #6366f1, #4f46e5);
+  border-radius: 4px;
+}
+
+.auth-container form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.auth-container .form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+.auth-container .form-group {
+  position: relative;
+  margin-bottom: 0.5rem;
+}
+
+.auth-container label {
+  display: block;
+  margin-bottom: 0.4rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #475569;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  transition: color 0.2s ease;
+}
+
+.auth-container .form-group:focus-within label {
+  color: #4f46e5;
+}
+
+.auth-container input {
+  width: 100%;
+  padding: 0.85rem 1rem;
+  font-size: 0.95rem;
+  border: 2px solid #e2e8f0;
+  border-radius: 18px;
+  background-color: #f8fafc;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  font-family: 'Inter', sans-serif;
+  box-sizing: border-box;
+  color: #1e293b;
+}
+
+.auth-container input:hover {
+  background-color: white;
+  border-color: #94a3b8;
+}
+
+.auth-container input:focus {
+  outline: none;
+  background-color: white;
+  border-color: #6366f1;
+  box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.1);
+}
+
+.auth-container input::placeholder {
+  color: #94a3b8;
+  font-size: 0.9rem;
+  opacity: 0.7;
+}
+
+/* Estilos específicos para campos de nombre y apellido (los primeros) */
+.auth-container input[name="name"],
+.auth-container input[name="apellido"] {
+  text-transform: capitalize;
+}
+
+/* Iconos decorativos para los inputs (opcional) */
+.auth-container .input-icon {
+  position: relative;
+}
+
+.auth-container .input-icon i {
+  position: absolute;
+  left: 1rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #94a3b8;
+  font-size: 1.1rem;
+  transition: color 0.2s ease;
+}
+
+.auth-container .input-icon input {
+  padding-left: 2.5rem;
+}
+
+.auth-container .input-icon:focus-within i {
+  color: #4f46e5;
+}
+
+.auth-container button {
+  margin-top: 1rem;
+  width: 100%;
+  padding: 1rem 1.5rem;
+  background: linear-gradient(135deg, #6366f1, #4f46e5);
+  color: white;
+  border: none;
+  border-radius: 18px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+  font-family: 'Inter', sans-serif;
+  letter-spacing: 0.5px;
+  position: relative;
+  overflow: hidden;
+  text-transform: uppercase;
+  font-size: 0.95rem;
+}
+
+.auth-container button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 15px 30px -8px rgba(79, 70, 229, 0.4);
+}
+
+.auth-container button:active {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 15px -5px rgba(79, 70, 229, 0.4);
+}
+
+.auth-container button::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+  transition: left 0.5s ease;
+}
+
+.auth-container button:hover::before {
+  left: 100%;
+}
+
+.msg {
+  margin-top: 1.5rem;
+  padding: 0.85rem 1rem;
+  border-radius: 14px;
+  font-size: 0.95rem;
+  font-weight: 500;
+  text-align: center;
+  background: linear-gradient(135deg, #fef2f2, #fee2e2);
+  color: #b91c1c;
+  border: 1px solid #fecaca;
+  animation: slideIn 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.auth-container p:last-child {
+  margin-top: 1.8rem;
+  text-align: center;
+  font-size: 0.95rem;
+  color: #64748b;
+  padding-top: 1.2rem;
+  border-top: 2px solid #f1f5f9;
+}
+
+.auth-container a {
+  color: #4f46e5;
+  text-decoration: none;
+  font-weight: 600;
+  transition: all 0.2s ease;
+  position: relative;
+  display: inline-block;
+}
+
+.auth-container a:hover {
+  color: #6366f1;
+  transform: translateY(-1px);
+}
+
+.auth-container a:active {
+  transform: translateY(0);
+}
+
+/* Efecto de underline animado */
+.auth-container a::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: linear-gradient(90deg, #6366f1, #4f46e5);
+  transition: width 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.auth-container a:hover::after {
+  width: 100%;
+}
+
+/* Validación visual para campos */
+.auth-container input.ng-valid.ng-touched {
+  border-color: #22c55e;
+  background-color: #f0fdf4;
+}
+
+.auth-container input.ng-invalid.ng-touched {
+  border-color: #ef4444;
+  background-color: #fef2f2;
+}
+
+/* Mensaje de éxito */
+.msg.success {
+  background: linear-gradient(135deg, #f0fdf4, #dcfce7);
+  color: #166534;
+  border-color: #bbf7d0;
+}
+
+/* Responsive design */
+@media (max-width: 500px) {
+  .auth-container {
+    margin: 1rem;
+    padding: 1.8rem 1.5rem;
+  }
+
+  .auth-container h2 {
+    font-size: 1.75rem;
+  }
+
+  .auth-container .form-row {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .auth-container input {
+    padding: 0.75rem 1rem;
+  }
+
+  .auth-container button {
+    padding: 0.875rem 1.25rem;
+  }
+}
+
+/* Tema oscuro opcional */
+.auth-container.theme-dark {
+  background: #0f172a;
+  box-shadow: 0 20px 60px -15px rgba(0, 0, 0, 0.6);
+}
+
+.theme-dark h2 {
+  background: linear-gradient(135deg, #a5b4fc, #818cf8);
+  -webkit-text-fill-color: transparent;
+}
+
+.theme-dark label {
+  color: #94a3b8;
+}
+
+.theme-dark input {
+  background-color: #1e293b;
+  border-color: #334155;
+  color: #f1f5f9;
+}
+
+.theme-dark input:hover {
+  background-color: #263445;
+  border-color: #475569;
+}
+
+.theme-dark input:focus {
+  background-color: #1e293b;
+  border-color: #818cf8;
+}
+
+.theme-dark p:last-child {
+  color: #94a3b8;
+  border-top-color: #1e293b;
+}
